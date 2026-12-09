@@ -1004,7 +1004,7 @@
       "character": "Orochi",
       "keyname": "四相行藏",
       "cn": "四相行藏",
-      "en": "",
+      "en": "Fourfold Mysteries",
       "source": "Turn-Based",
       "releaseDate": "2026-10-09",
       "thumbnail": "images/Orochi/四相行藏/thumb.jpg",
@@ -3465,7 +3465,7 @@
           "version": 2,
           "thumbnail": "models/Orochi/Baby/thumbnail/2.png",
           "modelFile": "models/Orochi/Baby/Baby2.pmx",
-          "icon": "models/Orochi/Baby/icon/ddcf73d6c32538fe6824660b0df80d82_1.png"
+          "icon": "models/Orochi/Baby/icon/Orochi_ico.png"
         }
       ]
     },
