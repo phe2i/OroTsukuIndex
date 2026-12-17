@@ -1,6 +1,6 @@
 // const DATA_URL = "./data/topics.json";
-const TOPICS_DATA_URL = "./data/topics.json";
-const MODEL_DATA_URL = "./data/model.json";
+const TOPICS_DATA_URL = './data/topics.json?t=' + Date.now();
+const MODEL_DATA_URL = './data/model.json?t=' + Date.now();
 
 window.fetchData = async function () {
 

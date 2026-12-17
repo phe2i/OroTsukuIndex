@@ -43,6 +43,9 @@ const DEFAULTS = {
     }
 };
 
+const ROOT_CSS = getComputedStyle(document.documentElement);
+const root = document.documentElement;
+
 const viewport = document.getElementById("modelViewport");
 const modelList = document.getElementById("modelList");
 const materialList = document.getElementById("materialList");
@@ -60,7 +63,6 @@ const PINNED_MODELS_MAX_AGE = 60 * 60 * 24 * 30;
 
 // PANEL RESIZING
 
-const root = document.documentElement;
 const sidebar = document.getElementById("modelSidebar");
 const verticalResizeHandle =  document.getElementById( "verticalResizeHandle");
 const horizontalResizeHandle = document.getElementById("horizontalResizeHandle");
@@ -600,21 +602,17 @@ function updateDirectionalLight() {
      Horizontal: Rotate around the model.
      Vertical: Move above / below the model.
      */
-
     const x =
         distance *
         Math.cos(vertical) *
         Math.sin(horizontal);
-
     const y =
         distance *
         Math.sin(vertical);
-
     const z =
         distance *
         Math.cos(vertical) *
         Math.cos(horizontal);
-
 
     directionalLight.position.set(x, y, z);
 
@@ -653,11 +651,9 @@ function updateDirectionalLightColor() {
     // console.log("rimLight intensity", rimLight.intensity)
 }
 
-
 function updateAmbientColor(color) {
     if (!hemisphereLight) return;
     const bgColor = new THREE.Color(color);
-
     // Sky
     hemisphereLight.color.copy(bgColor);
     // Ground
@@ -1025,12 +1021,7 @@ function frameModel(object) {
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
 
-    const maxSize =
-        Math.max(
-            size.x,
-            size.y,
-            size.z
-        );
+    const maxSize = Math.max(size.x, size.y, size.z);
 
     if (!isFinite(maxSize) || maxSize <= 0) return;
 
@@ -1040,16 +1031,12 @@ function frameModel(object) {
         directionalLight.target.updateMatrixWorld();
     }
 
-    const distance =
-        maxSize /
-        (
-            2 *
-            Math.tan(
-                THREE.MathUtils.degToRad(
-                    camera.fov / 2
-                )
-            )
-        );
+    const distance = 
+    maxSize /
+        ( 2 * Math.tan(
+            THREE.MathUtils.degToRad(camera.fov / 2)
+        )
+    );
 
     const direction = new THREE.Vector3(0, 0, 1);
 
@@ -1060,16 +1047,8 @@ function frameModel(object) {
     // Orbit target
     controls.target.copy(center);
     // Camera clipping
-    camera.near =
-        Math.max(
-            maxSize / 1000,
-            0.001
-        );
-    camera.far =
-        Math.max(
-            maxSize * 100,
-            1000
-        );
+    camera.near = Math.max( maxSize / 1000, 0.001 );
+    camera.far = Math.max( maxSize * 100, 1000 );
 
     camera.updateProjectionMatrix();
     controls.update();
@@ -1804,8 +1783,9 @@ if (horizontalResizeHandle && sidebar) {
             if (!resizing) {
                 return;
             }
-            const minWidth = 280;
-            const maxWidth = Math.floor(window.innerWidth * 0.7);
+            const minWidth = ROOT_CSS.getPropertyValue("--min-width").slice(0, -2);
+            // console.log(minWidth)
+            const maxWidth = Math.floor(window.innerWidth * 0.65);
 
             const newWidth = Math.max(minWidth, Math.min(event.clientX, maxWidth));
 
@@ -1851,9 +1831,7 @@ if (verticalResizeHandle &&sidebar) {
             event.preventDefault();
             resizing = true;
 
-            verticalResizeHandle.setPointerCapture(
-                event.pointerId
-            );
+            verticalResizeHandle.setPointerCapture(event.pointerId);
 
             document.body.style.cursor = "row-resize";
             document.body.style.userSelect = "none";
@@ -1867,8 +1845,8 @@ if (verticalResizeHandle &&sidebar) {
 
             const relativeY = event.clientY - rect.top;
 
-            const minModelHeight = 150;
-            const minMaterialHeight = 120;
+            const minModelHeight = 210;
+            const minMaterialHeight = 80;
 
             const maxModelHeight = rect.height - minMaterialHeight;
 
@@ -1892,11 +1870,9 @@ if (verticalResizeHandle &&sidebar) {
         event => {
             resizing = false;
             try {
-                verticalResizeHandle.releasePointerCapture(
-                    event.pointerId
-                );
-
+                verticalResizeHandle.releasePointerCapture(event.pointerId);
             } catch (_) {}
+
             document.body.style.cursor = "";
             document.body.style.userSelect = "";
             resizeViewer();

@@ -35,6 +35,8 @@
 
   --error-text: rgb(164, 64, 64);
   --error-bg: white;
+
+  --side-btn-dist: 0vw;
 }
 
 p {
@@ -69,6 +71,35 @@ p {
   /* white-space: normal;
   overflow: hidden;
   text-overflow: ellipsis; */
+}
+
+.side-btn {
+  --dist: var(--side-btn-dist);
+
+  &.left {
+    left: var(--dist);
+  }
+  &.right {
+    right: var(--dist);
+  }
+
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 100% 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--tertiary-header);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.side-btn:hover {
+  color: var(--primary-header);
+  /* color | offset-x | offset-y | blur-radius */
+  text-shadow: var(--primary-header) 0 0 5px;
 }
 
 .loading {

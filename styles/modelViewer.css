@@ -13,7 +13,12 @@
 
     --shadow: rgba(0, 0, 0, 0.25);
 
-    --sidebar-width: 436px;
+    --min-width: 6px;
+    --max-width: 70vw;
+    --sidebar-width: 42vw;
+@media only screen and (min-width: 768px) {
+    --sidebar-width: 40vw;
+}
     --model-list-height: 70%;
     --model-section-padding: 0 0 0 16px;
 
@@ -66,8 +71,10 @@ body {
     position: relative;
 
     width: var(--sidebar-width);
-    min-width: 280px;
-    max-width: 70vw;
+    min-width: var(--min-width);
+    max-width: var(--max-width);
+
+    container-type: inline-size;
 
     height: 100%;
 
@@ -107,6 +114,7 @@ body {
 .model-list-header {
     /* flex-shrink: 0; */
     padding: 17px 16px 14px;
+    min-width: 140px;
 
     background: var(--sidebar-header-bg);
 
@@ -223,8 +231,7 @@ body {
 .category-content {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(1, minmax(0, 1fr));
 
     gap: 10px;
 
@@ -232,11 +239,16 @@ body {
 
     box-sizing: border-box;
 }
-
-@container (max-width: 360px) {
+@container (min-width: 240px) {
     .category-content {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
+    }
+}
+@container (min-width: 360px) {
+    .category-content {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
 }
 @container (min-width: 500px) {
@@ -251,10 +263,16 @@ body {
             repeat(5, minmax(0, 1fr));
     }
 }
+@container (min-width: 800px) {
+    .category-content {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+    }
+}
 
 .model-card {
     width: 100%;
-    min-width: 0;
+    min-width: 100px;
     padding: 5px;
 
     display: flex;
@@ -739,7 +757,7 @@ body {
     top: 0;
     right: -3px;
 
-    width: 6px;
+    width: 9px;
     height: 100%;
 
     cursor: col-resize;
@@ -753,6 +771,15 @@ body {
     background: var(--accent);
 }
 
+@container (max-width: 6px) {
+    .horizontal-resize-handle {
+        background: var(--accent);
+    }
+
+    .horizontal-resize-handle:hover {
+        background: var(--violet);
+    }
+}
 
 /* VIEWER AREA */
 
