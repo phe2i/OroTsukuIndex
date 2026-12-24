@@ -4,14 +4,14 @@
 
 .card{
   height: 100%;
+  /* aspect-ratio: 3/5; */
   padding:1rem;
   text-align:center;
 
   background: rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(13.5px);
-  -webkit-backdrop-filter: blur(13.5px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(5px);
   border: 1px solid rgba(255, 255, 255, 0.3);
 
   transition:transform 0.25s ease,
@@ -25,16 +25,23 @@
   aspect-ratio:3/4;
   object-fit:cover;
   border-radius:10px;
-  margin-bottom:0.5rem;
+  margin-bottom:1rem;
 }
 
-.card-en{
-  font-size:1.125rem;
-  font-weight:bold;
+.card-main{
+  line-height: 1;
+  min-height: 1lh;
+
+  font-size:1.25rem;
+  font-weight:500;
   color: var(--primary-header);
 }
 
-.card-cn{
+.card-sub{
+  line-height: 1;
+  min-height: 2.2lh;
+  margin-top:0.5rem;
+
   font-size:1.125rem;
   font-weight:500;
   color:var(--secondary-header);
@@ -43,7 +50,7 @@
 .card-source{
   font-size:0.875rem;
   color: var(--tertiary-header);
-  margin-top:0.5rem;
+  /* margin-top:0.5rem; */
 }
 
 .control{
@@ -84,6 +91,7 @@
 }
 
 input[type="radio"] {
+  cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
   background-color: var(--form-background);
