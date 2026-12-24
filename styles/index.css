@@ -35,6 +35,7 @@
 }
 
 .card-cn{
+  font-size:1.125rem;
   font-weight:500;
   color:var(--secondary-header);
 }
@@ -172,25 +173,6 @@ input[type="radio"]:focus {
 .small-btn:hover {
     opacity: 0.85;
     transform: translateY(-1px);
-}
-
-.side-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 100% 2rem;
-  border: 0;
-  background: transparent;
-  color: var(--tertiary-header);
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-}
-.side-btn:hover {
-  color: var(--primary-header);
-  /* color | offset-x | offset-y | blur-radius */
-  text-shadow: var(--primary-header) 0 0 5px;
 }
 
 #galleryGrid {

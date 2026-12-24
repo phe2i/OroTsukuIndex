@@ -1,0 +1,75 @@
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+        transform: translateY(100vh);
+    }
+}
+
+@keyframes diagonal-fall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.25;
+        transform: translate(10vw, 100vh);
+    }
+}
+
+/* https://codepen.io/suny/pen/dyGMaV */
+.sign {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    width: 99px;
+
+    /* attempt to get rid of jaggies when rotated */
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    /* set the swing origin (nail body) */
+    transform-origin: 50% -65px;
+    /* animate the swing with pendulum-style easing */
+    animation: swing 1.5s infinite alternate ease-in-out;
+}
+.sign:hover {
+  animation-play-state: paused;
+}
+
+.sign IMG {
+  display:block;
+  margin:auto;
+}
+
+@keyframes swing {
+  0% { transform: rotate(-3deg) }
+  100% { transform: rotate(3deg) }
+}

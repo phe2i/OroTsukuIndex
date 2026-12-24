@@ -130,7 +130,8 @@ function setDefault(){
 
     const dailyRandom = createDailyRandom();
 
-    const pair = pairKeys[Math.floor(dailyRandom() * pairKeys.length)];
+    // const pair = pairKeys[Math.floor(dailyRandom() * pairKeys.length)];
+    const pair = [...pairKeys.values()].find( key => key.name === 'Talisman Pass');
     if (!pair) return;
     oroList = orochiMap[pair.orochiKey] || [];
     tsuList = tsukuMap[pair.tsukuKey] || [];

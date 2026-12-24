@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="./styles/global.css">
     <link rel="stylesheet" href="./styles/index.css">
+    <link rel="stylesheet" href="./styles/eventDeco.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 
     <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
@@ -16,6 +17,10 @@
             bg-gradient-to-r from-slate-700 to-slate-900
             animate-gradient"
 >
+    <div class="snow-container"></div>
+    <div class="sign three">
+        <img src="./images/UI/mistletoe.png">
+    </div>
     <div class="grid 
             grid-cols-2 
             grid-rows-[1fr_3fr]
@@ -35,7 +40,7 @@
                     gap-4 h-full w-full max-w-xs 
                     mx-auto p-10
                     col-span-2 md:col-span-1
-                    order-first md:order-none
+                    order-last md:order-none
                     ">
 
             <button id="randomBtn"
@@ -201,5 +206,6 @@
     </div>
     <script src="./scripts/global.js"></script>
     <script src="./scripts/index.js"></script>
+    <script src="./scripts/eventDeco.js"></script>
 </body>
 </html>

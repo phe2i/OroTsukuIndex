@@ -39,9 +39,15 @@
   --side-btn-dist: 0vw;
 }
 
+body,
+html {
+    overflow-x: hidden;
+    width: 100%;
+    height: auto;
+}
+
 p {
   color: var(--tertiary-header);
-  margin: 5px 0;
 }
 
 .material-symbols-outlined {
